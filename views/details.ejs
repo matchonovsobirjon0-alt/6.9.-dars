@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%=founProduct.title%>
+  </title>
+  <link rel="stylesheet" href="./css/main.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar p-6 sm:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/get_all_products">My Site</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <div class="nav nav-pills navbar-nav">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+            <a class="nav-link" href="#">Features</a>
+            <a class="nav-link" href="#">Pricing</a>
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="inner">
+      <h2>
+        <%=founProduct.title%>
+      </h2>
+
+      <div class="card" style="max-width: 100%;">
+        <div class="card-body">
+          <h4 class="card-title">
+            <%=founProduct.title %>
+          </h4>
+          <p class="card-subtitle fg-3">Sotuvda <%= founProduct.inStock %> ta bor</p>
+          <p class="card-text">
+            Narxi:<%= founProduct.price %>.000 so'm
+          </p>
+          <div class="box" style="display: flex; align-items: center; gap: 15px;">
+            <button type="button" class="btn-solid theme-warning" commandfor="invokerDialog" command="show-modal">
+              O'zgartirish
+            </button>
+            <form method="post" action="http://localhost:4001/update_product/<%=founProduct.id%>">
+              <button type="submit" class="btn-solid theme-danger">O'chirish</button>
+              <dialog class="dialog" id="invokerDialog" aria-labelledby="invokerDialogLabel">
+                <div class="dialog-header">
+                  <h1 class="dialog-title" id="invokerDialogLabel">
+                    <%=founProduct.title %>
+                  </h1>
+                  <button type="button" class="btn-close" commandfor="invokerDialog" command="close"
+                    aria-label="Close"></button>
+                </div>
+                <div class="dialog-body">
+                  <form action="http://localhost:4001/update_product/<%=founProduct.title %>" method="post">
+                    <label for="title" class="form-label mb-2">Mahsulot nomi</label>
+                    <input type="text" name="title" class="form-control" id="title" placeholder="Propaganda..." required
+                      value="<%=founProduct.title %>">
+                    <label for=" price" class="form-label mb-2">Mahsulot narxi</label>
+                    <input type="number" name="price" class="form-control" id="price" placeholder="40.000 so'm..."
+                      required value="<%=founProduct.price %>">
+                    <label for="inStock" class="form-label mb-2">Mahsulot soni</label>
+                    <input type="number" name="inStock" class="form-control" id="inStock"
+                      placeholder="Sotuvda 5 ta bor..." required value="<%=founProduct.inStock %>">
+                    <div class="dialog-footer">
+                      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Yopish</button>
+                      <button type="submit" class="btn-solid theme-primary">O'zgarishlarni saqlash</button>
+                    </div>
+                  </form>
+                </div>
+
+              </dialog>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
